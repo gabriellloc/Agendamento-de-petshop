@@ -4,7 +4,21 @@
     box-sizing: border-box;
 }
 
-
 body {
     background: #151515;
+}
+
+.bnt {
+    position: fixed;
+    bottom: 33px;
+    right: 33px;
+    background-color: #9282FA;
+    color: #050505;
+    font: 700 1rem/1 "Inter Tight";
+    text-transform: uppercase;
+    border: none;
+    box-shadow: 0 0 3rem #9282fa93;
+    border-radius: .5rem;
+    padding: .875rem;
+    cursor: pointer;
 }

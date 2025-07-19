@@ -1,0 +1,54 @@
+main {
+    min-width: 350px;
+    max-width: 50%;
+    margin: 1rem auto;
+}
+
+@media (width < 80em) {
+    main {
+        max-width: 80%;
+        margin: 1rem .5rem;
+    }
+}
+
+.main-title {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: auto;
+    justify-content: center;
+}
+
+@media (width >= 80em) {
+    .main-title {
+        flex-direction: row;
+    }
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.title h1 {
+    color: #fff;
+    font: 700 1.5rem/1 "Inter Tight", sans-serif;
+}
+
+.title p {
+    color: #98959D;
+    font: 500 .875rem/1 "Inter", sans-serif;
+}
+
+input[type="date"], input[type="date"]:focus {
+    outline: none;
+    appearance: none;
+    font: 500 1rem/1.5 "Inter", sans-serif;
+    box-shadow: none;
+    border: 1px solid #98959D;
+    border-radius: .5rem;
+    color: #98959D;
+    padding: .4rem;
+    background: transparent;
+}
