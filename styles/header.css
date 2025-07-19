@@ -8,7 +8,16 @@
     border-bottom-right-radius: .675rem;
 }
 
+.logo img {
+    display: block;
+    width: 1.3rem;
+}
+
 .logo span {
     color: #9282FA;
     text-transform: uppercase;
+    font: 700 1rem/1 "Familjen Grotesk", sans-serif;
+
+    /* font-size: ; */
+    /* line-height: ; */
 }
