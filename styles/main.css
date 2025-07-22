@@ -7,7 +7,7 @@ main {
 @media (width < 80em) {
     main {
         max-width: 80%;
-        margin: 1rem .5rem;
+        margin: 1rem auto;
     }
 }
 
@@ -41,7 +41,7 @@ main {
     font: 500 .875rem/1 "Inter", sans-serif;
 }
 
-input[type="date"], input[type="date"]:focus {
+.day input[type="date"], input[type="date"]:focus {
     outline: none;
     appearance: none;
     font: 500 1rem/1.5 "Inter", sans-serif;
@@ -51,4 +51,130 @@ input[type="date"], input[type="date"]:focus {
     color: #98959D;
     padding: .4rem;
     background: transparent;
+}
+
+dialog::backdrop{
+    -webkit-backdrop-filter: blur(.3rem);
+    backdrop-filter: blur(.3rem);
+}
+
+dialog {
+    position: fixed;
+    margin: auto;
+    width: 50%;
+    border: none;
+    padding: 2.5rem;
+    border-radius: .875rem;
+    background-color: #23242C;
+}
+
+@media (width < 80em) {
+    dialog {
+        width: 84%;
+        padding: 1rem;
+    }
+}
+
+dialog > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+dialog div header{
+    display: grid;
+    gap: 4px;
+}
+
+dialog div header h1{
+    color: white;
+    font: 700 1.5rem/1 "Inter Tight", sans-serif;
+}
+
+dialog div header p {
+    color: #98959D;
+    font: 500 .875rem/1 "Inter", sans-serif;
+}
+
+dialog form {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+}
+    
+
+.one-line {
+    grid-column: 1/3;
+}
+
+
+@media (width < 80em) {
+    dialog form {
+        display: flex;
+        flex-direction: column;
+    }
+
+}
+
+form section {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+form section label {
+    color: white;
+    font: 600 .875rem/1 "Inter";
+}
+
+form section div {
+    position: relative;
+}
+
+form section div img{
+    position: absolute;
+    width: .875rem;
+    transform: translateY(-50%);
+    top: 50%;
+    left: .5rem;
+}
+
+form section div input {
+    width: 100%;
+    padding: .75rem 1.7rem;
+    border-radius: .5rem;
+    border: 1px solid #98959D;
+    background-color: transparent;
+    color: #98959D;
+    font: 500 1rem/1.5 "Inter";
+}
+
+form section textarea {
+    padding: .5rem;
+    resize: none;
+    border-radius: .5rem;
+    border: 1px solid #98959D;
+    background-color: transparent;
+    color: #98959D;
+    font: 500 1rem/1.5 "Inter";
+}
+
+form section div input[type="date"]:focus{
+    padding: .75rem 1.7rem;
+    border-radius: .5rem;
+    border: 1px solid #98959D;
+    background-color: transparent;
+    color: #98959D;
+    font: 500 1rem/1.5 "Inter";
+}
+
+dialog button {
+    width: fit-content;
+    padding: .75rem;
+    margin-left: auto;
+    background-color: #9282FA;
+    border-radius: .5rem;
+    border: none;
+    font: 700 1rem/1 "Inter Tight", sans-serif;
+    text-transform: uppercase;
 }
