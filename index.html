@@ -24,7 +24,7 @@
             </div>
 
             <div class="day">
-                <input type="date" id="date">
+                <input type="date">
             </div>
         </section>
 
@@ -34,12 +34,12 @@
                     <h1>Agende um atendimento</h1>
                     <p>Preencha os dados do cliente para realizar o agendamento:</p>
                 </header>
-                <form>
+                <form id="formInfo">
                     <section class="one-line">
                         <label>Nome do tutor</label>
                         <div class="img-input">
                             <img src="assets/Bold Duotone/Users/User.svg">
-                            <input type="text" placeholder="Helena Souza">
+                            <input id="nameTutor" type="text" placeholder="Helena Souza">
                         </div>
                     </section>
 
@@ -47,7 +47,7 @@
                         <label>Nome do pet</label>
                         <div class="img-input">
                             <img src="assets/pet-paw--paw-foot-animals-pets-footprint-track-hotel.svg">
-                            <input type="text" placeholder="Cheddar">
+                            <input id="namePet" type="text" placeholder="Cheddar">
                         </div>
                     </section>
 
@@ -55,20 +55,20 @@
                         <label>Telefone</label>
                         <div class="img-input">
                             <img src="assets/Phone--Streamline-Solar.svg">
-                            <input type="text" placeholder="(00) 0 0000-0000">
+                            <input id="phone" maxlength="15" type="text" placeholder="(00) 0 0000-0000">
                         </div>
                     </section>
 
                     <section class="one-line">
                         <label>Descrição do serviço</label>
-                        <textarea placeholder="Banho e tosa"></textarea>
+                        <textarea id="description" placeholder="Banho e tosa"></textarea>
                     </section>
 
                     
                     <section>
                         <label>Data</label>
                         <div class="img-input">
-                            <input type="date" placeholder="10/01/2024">
+                            <input id="date" type="date" placeholder="10/01/2024">
                         </div>
                     </section>
 
@@ -76,11 +76,11 @@
                     <section>
                         <label>Hora</label>
                         <div class="img-input">
-                            <input type="time" placeholder="12:00">
+                            <input id="time" type="time" placeholder="12:00">
                         </div>
                     </section>
                 </form>
-                <button class="finish">Agendar</button>
+                <button class="finish" form="formInfo">Agendar</button>
 
             </div>
         </dialog>
