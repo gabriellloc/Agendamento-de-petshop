@@ -35,6 +35,12 @@ form.addEventListener("submit", (event)=> {
         time: time.value,
     }
 
+    // Criando a condição de horário indisponível
+    if ((newClient.time < "09:00") || (newClient.time > "12:00" && newClient.time < "13:00") || (newClient.time > "21:00" && newClient.time < "19:00")){
+        alert("O horário de funcionamento é das 09:00 as 12:00, das 13:00 as 18:00 e das 19:00 as 21:00.")
+        return
+    }
+
     console.log(newClient)
 })
 
