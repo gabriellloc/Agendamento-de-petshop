@@ -44,16 +44,59 @@ form.addEventListener("submit", (event)=> {
     // Condição das 09:00 até as 12:00
     if(newClient.time >= "09:00" && newClient.time < "12:00"){
         try {
-            
+            const manha = document.querySelector("#manha")
 
+            const newList = document.createElement("section")
+            newList.setAttribute("class", "list")
 
+            // Parte do Horário
+            const hour = document.createElement("div")
+            hour.setAttribute("class", "horario")
+            const clock = document.createElement("h1")
+            clock.textContent = newClient.time
+            hour.append(clock)
 
-        } catch {
+            // Parte dos nomes(pet e tutor)
+            const names = document.createElement("div")
+            names.setAttribute("class", "nomes")
+            const pet = document.createElement("h1")
+            pet.textContent = newClient.namePet            
+            const tutor = document.createElement("h2")
+            tutor.textContent = "/"+newClient.nameTutor
+            names.append(pet, tutor)
 
+            // Tipo do atendimento
+            const type = document.createElement("div")
+            type.setAttribute("class", "tipo")
+            const typeName = document.createElement("h2")
+            typeName.textContent = newClient.description
+            type.append(typeName)
+
+            // Botão de remover agendamento
+            const bnt = document.createElement("button")
+            bnt.setAttribute("class", "remover")
+            bnt.textContent = "Remover agendamento"
+
+            // Adicionando os elementos
+            newList.append(hour, names, type, bnt)
+            manha.append(newList)
+            manha.classList.remove("hide")
+        } catch (error) {
+            console.log(error)
         }
     }
 
-    console.log(newClient)
+    // Condição das 13:00 até as 18:00
+    if(newClient.time >= "13:00" && newClient.time < "18:00"){
+        try {
+
+
+
+        } catch (error){
+            console.log(error)
+        }
+    }
+
 })
 
 

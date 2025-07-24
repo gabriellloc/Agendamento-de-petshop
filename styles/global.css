@@ -22,3 +22,7 @@ body {
     padding: .875rem;
     cursor: pointer;
 }
+
+.hide {
+    display: none;
+}
