@@ -136,7 +136,13 @@ form.addEventListener("submit", (event)=> {
 
     // Condição das 19:00 até as 21:00
     if(newClient.time >= "19:00" && newClient.time < "21:00"){
-        
+        try {
+
+
+            
+        } catch (error){
+            console.log(error)
+        }
     }
 
 })
