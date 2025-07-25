@@ -89,12 +89,54 @@ form.addEventListener("submit", (event)=> {
     // Condição das 13:00 até as 18:00
     if(newClient.time >= "13:00" && newClient.time < "18:00"){
         try {
+            // Pegando o local que vai ficar a section da tarde
+            const allTarde = document.querySelector("#tarde")
 
+            // Criando os elementos.
+            const listTarde = document.createElement("section")
+            listTarde.classList.add("listTarde")
 
+            // Horário
+            const horarioTarde = document.createElement("div")
+            horarioTarde.classList.add("horarioTarde")
+            const tardeHour = document.createElement("h1")
+            tardeHour.textContent = newClient.time
+            horarioTarde.append(tardeHour)
 
+            // Nomes
+            const nomesTarde = document.createElement("div")
+            nomesTarde.classList.add("nomesTarde")
+            const petTarde = document.createElement("h1")
+            petTarde.textContent = newClient.namePet
+            const tutorTarde = document.createElement("h2")
+            tutorTarde.textContent = "/" + newClient.nameTutor
+            nomesTarde.append(petTarde, tutorTarde)
+
+            // tipo
+            const tipoTarde = document.createElement("div")
+            tipoTarde.classList.add("tipoTarde")
+            const nameTipo = document.createElement("h2")
+            nameTipo.textContent = newClient.description
+            tipoTarde.append(nameTipo)
+
+            // botão
+            const bnt = document.createElement("button")
+            bnt.classList.add("remover")
+            bnt.textContent = "Remover agendamento"
+
+            // Colocando os elementos na allTarde
+            listTarde.append(horarioTarde, nomesTarde, tipoTarde, bnt)
+            allTarde.append(listTarde)
+
+            allTarde.classList.remove("hide")
         } catch (error){
             console.log(error)
         }
+    }
+
+    // Condição das 19:00 até as 21:00
+    if(newClient.time >= "19:00" && newClient.time < "21:00"){
+        
     }
 
 })

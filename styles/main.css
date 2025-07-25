@@ -182,6 +182,9 @@ dialog button {
 
 #todo {
     margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
 #manha {
@@ -246,24 +249,72 @@ dialog button {
         "A B" 
         "C C" 
         "D D";
-
-        & .horario{
-            grid-area: A;
-        }
-
-        & .nomes {
-            grid-area: B;
-        }
-
-        & .tipo {
-            grid-area: C;
-            margin-top: .5rem;
-        }
-
-        & .remover {
-            grid-area: D;
-            margin-left: auto;
-        }
+        gap: .5rem;
     }
 }
 
+#tarde {
+    padding: 1rem;
+    background-color: #1E1E1E;
+    border-radius: 10px;
+}
+
+#tarde > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #98959D;
+}
+
+#tarde > div h2 {
+    margin-right: auto;
+    color: white;
+    font: 700 1rem/1 "Inter Tight", sans-serif;
+}
+
+#tarde > div h3 {
+    color: #98959D;
+    font: 700 1rem/1 "Inter Tight", sans-serif;
+}
+
+.listTarde {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+}
+
+.listTarde div {
+    display: flex;
+    align-items: center;
+}
+
+.listTarde h1 {
+    color: white;
+    font: 700 .875rem/1 "Inter";
+}
+
+.listTarde h2 {
+    color: #98959D;
+    font: 500 .875rem/1 "Inter";
+}
+
+.listTarde button {
+    background-color: transparent;
+    border: transparent;
+    color: #98959D;
+    font: 500 .8rem/1 "Inter";
+    cursor: pointer;
+}
+
+@media (width < 80em) {
+    .listTarde {
+        display: grid;
+        grid-template-areas: 
+        "A B" 
+        "C C" 
+        "D D";
+        gap: .5rem;
+    }
+}
