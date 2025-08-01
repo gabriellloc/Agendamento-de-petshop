@@ -77,7 +77,6 @@ form.addEventListener("submit", (event)=> {
             const bnt = document.createElement("button")
             bnt.setAttribute("class", "remover")
             bnt.textContent = "Remover agendamento"
-            bnt.setAttribute("onclick", "remover()")
 
             // Adicionando os elementos
             newList.append(hour, names, type, bnt)
@@ -125,7 +124,6 @@ form.addEventListener("submit", (event)=> {
             const bnt = document.createElement("button")
             bnt.classList.add("remover")
             bnt.textContent = "Remover agendamento"
-            bnt.setAttribute("onclick", "remover()")
 
             // Colocando os elementos na allTarde
             listTarde.append(horarioTarde, nomesTarde, tipoTarde, bnt)
@@ -174,7 +172,6 @@ form.addEventListener("submit", (event)=> {
             const bnt = document.createElement("button")
             bnt.classList.add("remover")
             bnt.textContent = "Remover agendamento"
-            bnt.setAttribute("onclick", "remover()")
 
             // Colocando os elementos na allTarde
             listTarde.append(horarioTarde, nomesTarde, tipoTarde, bnt)
@@ -217,8 +214,9 @@ function dateFormat(date){
 }
 
 
-// Botão de remover(ainda não funcional)
-function remover() {
-    const selection = document.querySelector(".list")
-    selection.remove()
-}
+// Botão de remover
+document.addEventListener("click", function(e) {
+  if (e.target.classList.contains("remover")) {
+    e.target.parentElement.remove();
+  }
+});
