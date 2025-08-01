@@ -199,9 +199,7 @@ phone.addEventListener("input", ()=>{
 
     // Remove todas as letras
     formatNum = formatNum.replace(/\D/g, "")
-
     formatNum = formatNum.replace(/(\d{2})(\d)/,"($1) $2")
-
     formatNum = formatNum.replace(/(\d)(\d{4})$/,"$1-$2")
 
     // Aqui retorna o resultado da formatação
@@ -212,6 +210,7 @@ phone.addEventListener("input", ()=>{
 function dateFormat(date){
     const format = new Date(date)
 
+    // Retorna formatado.
     return format.toLocaleDateString("pt-br", {
         timeZone: "UTC"
     })
