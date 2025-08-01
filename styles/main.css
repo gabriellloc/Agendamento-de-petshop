@@ -318,3 +318,29 @@ dialog button {
         gap: .5rem;
     }
 }
+
+#noite {
+    padding: 1rem;
+    background-color: #1E1E1E;
+    border-radius: 10px;
+}
+
+#noite > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #98959D;
+}
+
+#noite > div h2 {
+    margin-right: auto;
+    color: white;
+    font: 700 1rem/1 "Inter Tight", sans-serif;
+}
+
+#noite > div h3 {
+    color: #98959D;
+    font: 700 1rem/1 "Inter Tight", sans-serif;
+}
+

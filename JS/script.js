@@ -8,6 +8,8 @@ const description = document.querySelector("#description")
 const date = document.querySelector("#date")
 const time = document.querySelector("#time")
 
+const bntRemove = document.querySelector(".remove")
+
 // Botões para fazer o modal aparecer
 const modal = document.querySelector("dialog")
 const newSchedule = document.querySelector(".bnt")
@@ -36,9 +38,8 @@ form.addEventListener("submit", (event)=> {
     }
 
     // Criando a condição de horário indisponível
-    if ((newClient.time < "09:00") || (newClient.time > "12:00" && newClient.time < "13:00") || (newClient.time > "21:00" && newClient.time < "19:00")){
-        alert("O horário de funcionamento é das 09:00 as 12:00, das 13:00 as 18:00 e das 19:00 as 21:00.")
-        return
+    if ((newClient.time < "09:00") || (newClient.time > "12:00" && newClient.time < "13:00") || (newClient.time > "21:00" && newClient.time < "09:00") || (newClient.time < "19:00" && newClient.time > "18:00") ){
+        return alert("O horário de funcionamento é das 09:00 as 12:00, das 13:00 as 18:00 e das 19:00 as 21:00.")
     }
 
     // Condição das 09:00 até as 12:00
@@ -76,6 +77,7 @@ form.addEventListener("submit", (event)=> {
             const bnt = document.createElement("button")
             bnt.setAttribute("class", "remover")
             bnt.textContent = "Remover agendamento"
+            bnt.setAttribute("onclick", "remover()")
 
             // Adicionando os elementos
             newList.append(hour, names, type, bnt)
@@ -123,6 +125,7 @@ form.addEventListener("submit", (event)=> {
             const bnt = document.createElement("button")
             bnt.classList.add("remover")
             bnt.textContent = "Remover agendamento"
+            bnt.setAttribute("onclick", "remover()")
 
             // Colocando os elementos na allTarde
             listTarde.append(horarioTarde, nomesTarde, tipoTarde, bnt)
@@ -137,7 +140,47 @@ form.addEventListener("submit", (event)=> {
     // Condição das 19:00 até as 21:00
     if(newClient.time >= "19:00" && newClient.time < "21:00"){
         try {
+            // Pegando o local que vai ficar a section da tarde
+            const allTarde = document.querySelector("#noite")
 
+            // Criando os elementos.
+            const listTarde = document.createElement("section")
+            listTarde.classList.add("listTarde")
+
+            // Horário
+            const horarioTarde = document.createElement("div")
+            horarioTarde.classList.add("horarioTarde")
+            const tardeHour = document.createElement("h1")
+            tardeHour.textContent = newClient.time
+            horarioTarde.append(tardeHour)
+
+            // Nomes
+            const nomesTarde = document.createElement("div")
+            nomesTarde.classList.add("nomesTarde")
+            const petTarde = document.createElement("h1")
+            petTarde.textContent = newClient.namePet
+            const tutorTarde = document.createElement("h2")
+            tutorTarde.textContent = "/" + newClient.nameTutor
+            nomesTarde.append(petTarde, tutorTarde)
+
+            // tipo
+            const tipoTarde = document.createElement("div")
+            tipoTarde.classList.add("tipoTarde")
+            const nameTipo = document.createElement("h2")
+            nameTipo.textContent = newClient.description
+            tipoTarde.append(nameTipo)
+
+            // botão
+            const bnt = document.createElement("button")
+            bnt.classList.add("remover")
+            bnt.textContent = "Remover agendamento"
+            bnt.setAttribute("onclick", "remover()")
+
+            // Colocando os elementos na allTarde
+            listTarde.append(horarioTarde, nomesTarde, tipoTarde, bnt)
+            allTarde.append(listTarde)
+
+            allTarde.classList.remove("hide")
 
             
         } catch (error){
@@ -145,6 +188,7 @@ form.addEventListener("submit", (event)=> {
         }
     }
 
+    
 })
 
 
@@ -171,4 +215,11 @@ function dateFormat(date){
     return format.toLocaleDateString("pt-br", {
         timeZone: "UTC"
     })
+}
+
+
+// Botão de remover(ainda não funcional)
+function remover() {
+    const selection = document.querySelector(".list")
+    selection.remove()
 }
