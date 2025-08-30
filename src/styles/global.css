@@ -17,10 +17,16 @@ body {
     font: 700 1rem/1 "Inter Tight";
     text-transform: uppercase;
     border: none;
-    box-shadow: 0 0 3rem #9282fa93;
+    box-shadow: 0 0 1rem #9282fa93;
     border-radius: .5rem;
     padding: .875rem;
     cursor: pointer;
+    transition: all 500ms ease;
+}
+
+.bnt:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 3rem #9282fab2;
 }
 
 .hide {
