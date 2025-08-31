@@ -35,7 +35,7 @@ form.addEventListener("submit", (event) => {
         return alert("Informe o nome do Pet!")
     }
 
-    let cell = document.querySelector("#phone")
+    const cell = document.querySelector("#phone")
     if (cell.value == "" || cell.value == undefined){
         cell.value = "Número não informado"
     }
